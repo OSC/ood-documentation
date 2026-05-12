@@ -193,7 +193,28 @@ Open OnDemand uses these packages, among many others.
 
             sudo apt install ondemand
 
-5. Start services
+5. Install optional packages
+----------------------------
+
+   .. note::
+
+      In order to utilize rclone, the necessary package must be installed.
+
+   .. tabs::
+
+      .. tab:: RHEL/Rocky/AlmaLinux
+
+         .. code-block:: sh
+
+          sudo dnf install rclone
+
+      .. tab:: Ubuntu & Debian
+
+         .. code-block:: sh
+
+          sudo apt install rclone
+
+6. Start services
 -----------------
 
    .. tabs::
@@ -212,7 +233,7 @@ Open OnDemand uses these packages, among many others.
           sudo systemctl start apache2
           sudo systemctl enable apache2
 
-6. Verify installation
+7. Verify installation
 ----------------------
 
 Now that Open OnDemand is installed and Apache is running, it should be serving
