@@ -6,8 +6,9 @@ Batch Connect Selkies Options
 The ``selkies`` template streams a desktop to the browser with `Selkies`_, through
 the portal's reverse proxy like any web app, with audio, gamepads, and the node's
 GPU encoding the stream where it has one. The job runs Selkies' session launcher,
-``selkies session`` (Selkies 2.1.0 or later), which starts what the node lacks (a sound server, and an Xvfb
-on the X11 backend) and serves the desktop on the port the job chose.
+``selkies session`` (Selkies 2.3.0 or later), which starts the session's own X
+server on the X11 backend, buses, and sound server, and serves the desktop on
+the port the job chose.
 
 As on the ``vnc`` template, the app's ``script.sh`` is the desktop, and the session
 ends when it returns, so a desktop app changes templates without other changes.
@@ -123,9 +124,9 @@ All the options in :ref:`basic-bc-options` apply in addition to what's listed be
 Requirements
 ------------
 
-The compute node needs Selkies 2.1.0 or later, ``curl``, a desktop,
-and Xvfb for the X11 backend. The portal's ``host_regex`` has to admit the node,
-as for every interactive app.
+The compute node needs Selkies 2.3.0 or later, ``curl``, and a desktop; Selkies
+carries its own Xvfb and sound server. The portal's ``host_regex`` has to admit
+the node, as for every interactive app.
 
 The master token reaches Selkies through the job's environment, never a command
 line. A container started with a clean environment still receives it through
