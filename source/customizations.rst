@@ -143,7 +143,7 @@ To display a MOTD file on the Dashboard ensure that the environment variables ``
    .. code-block:: sh
 
       MOTD_PATH="/etc/motd" # this supports both file and RSS feed URIs
-      MOTD_FORMAT="txt" # markdown, txt, rss, markdown_erb, txt_erb
+      MOTD_FORMAT="text" # markdown, text, rss, markdown_erb, text_erb
 
 .. tip::
     The ``_erb`` formats support ERB rendering to generate more dynamic messages.
